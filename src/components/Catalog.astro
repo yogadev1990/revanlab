@@ -1,0 +1,379 @@
+---
+import { PRODUCTS_DATA } from '../data/products';
+import { SITE_CONFIG } from '../data/siteConfig';
+import ProductModal from './ProductModal.astro';
+---
+
+<section id="katalog" class="py-20 bg-slate-950/60 border-t border-slate-900 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Title & Subtitle -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-800/60 text-xs font-semibold text-cyan-400">
+        <i class="fa-solid fa-shapes"></i> Presisi Tinggi & Kustomisasi Nama
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Katalog Produk & <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Lab Essentials</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Peralatan bantu praktikum pre-klinik kedokteran gigi, cinderamata molar ikonik, dan komponen teknik presisi. Pilih produk dan sesuaikan nama grafir sesuai kebutuhanmu.
+      </p>
+    </div>
+
+    <!-- Filters & Search Toolbar -->
+    <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl mb-10 shadow-xl space-y-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Category Buttons -->
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto" id="category-filters">
+          <button
+            class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 active"
+            data-category="all"
+          >
+            Semua Produk ({PRODUCTS_DATA.length})
+          </button>
+          <button
+            class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+            data-category="dental"
+          >
+            Dental Aids / Lab
+          </button>
+          <button
+            class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+            data-category="merch"
+          >
+            Merchandise & Fidget
+          </button>
+          <button
+            class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+            data-category="engineering"
+          >
+            Engineering & Part
+          </button>
+        </div>
+
+        <!-- Material Filter & Search Input -->
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <!-- Material Select -->
+          <select
+            id="material-select"
+            class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-cyan-500"
+          >
+            <option value="all">Semua Bahan</option>
+            <option value="PETG">PETG (Tahan Kimia)</option>
+            <option value="PLA">PLA (Detail Halus)</option>
+            <option value="TPU">TPU (Karet Fleksibel)</option>
+          </select>
+
+          <!-- Search Box -->
+          <div class="relative flex-1 md:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Cari produk / bur block..."
+              class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl pl-8 pr-3 py-2.5 focus:outline-none focus:border-cyan-500 placeholder-slate-500"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {PRODUCTS_DATA.map((product) => {
+        const materialColors = {
+          PETG: 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60',
+          PLA: 'bg-indigo-950/80 text-indigo-400 border-indigo-800/60',
+          TPU: 'bg-amber-950/80 text-amber-400 border-amber-800/60',
+        }[product.material] || 'bg-slate-800 text-slate-300 border-slate-700';
+
+        return (
+          <div
+            class="product-card group bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:shadow-cyan-950/30 hover:-translate-y-1"
+            data-category={product.category}
+            data-material={product.material}
+            data-name={product.name.toLowerCase()}
+            data-desc={product.shortDesc.toLowerCase()}
+          >
+            <!-- Image & Badges -->
+            <div class="relative aspect-square overflow-hidden bg-slate-950">
+              <img
+                src={product.image}
+                alt={product.name}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${materialColors}`}>
+                  {product.material}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-950/80 text-slate-300 border border-slate-800">
+                  {product.orderTypeLabel}
+                </span>
+              </div>
+              <div class="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md px-2 py-1 rounded-lg text-[11px] font-bold text-amber-400 flex items-center gap-1 border border-slate-800">
+                <i class="fa-solid fa-star text-[10px]"></i> {product.rating}
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-mono text-cyan-400 tracking-wider uppercase mb-1">
+                  {product.categoryLabel}
+                </p>
+                <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition-colors line-clamp-2">
+                  {product.name}
+                </h3>
+                <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                  {product.shortDesc}
+                </p>
+              </div>
+
+              <!-- Price & Actions -->
+              <div class="pt-3 border-t border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Harga Mulai:</span>
+                  <span class="font-mono text-lg font-bold text-white">
+                    Rp {product.basePrice.toLocaleString('id-ID')}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    class="detail-btn py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                    data-product-id={product.id}
+                  >
+                    <i class="fa-solid fa-eye text-xs text-cyan-400"></i> Detail
+                  </button>
+                  <a
+                    href={`https://wa.me/${SITE_CONFIG.phoneNumber}?text=${encodeURIComponent(`Halo RevanLab, saya tertarik untuk memesan:\n*${product.name}*\nHarga: Rp ${product.basePrice.toLocaleString('id-ID')}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                  >
+                    <i class="fa-brands fa-whatsapp"></i> Order
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Empty State -->
+    <div id="no-products-msg" class="hidden text-center py-16">
+      <i class="fa-solid fa-box-open text-4xl text-slate-600 mb-3"></i>
+      <p class="text-slate-400 text-base">Tidak ada produk yang cocok dengan pencarian / filter.</p>
+    </div>
+  </div>
+
+  <!-- Product Modal Popup -->
+  <ProductModal />
+</section>
+
+<script define:vars={{ products: PRODUCTS_DATA, siteConfig: SITE_CONFIG }}>
+  // Catalog Filtering Logic
+  let activeCategory = 'all';
+  let activeMaterial = 'all';
+  let searchQuery = '';
+
+  const categoryBtns = document.querySelectorAll('.cat-filter-btn');
+  const materialSelect = document.getElementById('material-select');
+  const searchInput = document.getElementById('search-input');
+  const productCards = document.querySelectorAll('.product-card');
+  const noProductsMsg = document.getElementById('no-products-msg');
+
+  function filterCards() {
+    let visibleCount = 0;
+    productCards.forEach(card => {
+      const cat = card.getAttribute('data-category');
+      const mat = card.getAttribute('data-material');
+      const name = card.getAttribute('data-name') || '';
+      const desc = card.getAttribute('data-desc') || '';
+
+      const matchCat = activeCategory === 'all' || cat === activeCategory;
+      const matchMat = activeMaterial === 'all' || mat === activeMaterial;
+      const matchSearch = !searchQuery || name.includes(searchQuery) || desc.includes(searchQuery);
+
+      if (matchCat && matchMat && matchSearch) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (noProductsMsg) {
+      noProductsMsg.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryBtns.forEach(b => {
+        b.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20', 'active');
+        b.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      btn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20', 'active');
+      btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+      activeCategory = btn.getAttribute('data-category') || 'all';
+      filterCards();
+    });
+  });
+
+  if (materialSelect) {
+    materialSelect.addEventListener('change', (e) => {
+      activeMaterial = e.target.value;
+      filterCards();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      filterCards();
+    });
+  }
+
+  // --- Modal Pop-up Handlers ---
+  const modal = document.getElementById('product-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+
+  let currentProduct = null;
+  let modalQty = 1;
+  let selectedColor = null;
+
+  function openModal(productId) {
+    const p = products.find(item => item.id === productId);
+    if (!p || !modal) return;
+
+    currentProduct = p;
+    modalQty = 1;
+    selectedColor = p.colors && p.colors.length > 0 ? p.colors[0].name : 'Default';
+
+    document.getElementById('modal-title').textContent = p.name;
+    document.getElementById('modal-desc').textContent = p.fullDesc;
+    document.getElementById('modal-price').textContent = `Rp ${p.basePrice.toLocaleString('id-ID')}`;
+    document.getElementById('modal-rating').textContent = p.rating;
+    document.getElementById('modal-sold').textContent = `(${p.soldCount}+ terjual)`;
+    document.getElementById('modal-img').src = p.image;
+    document.getElementById('modal-img').alt = p.name;
+    document.getElementById('modal-cat-badge').textContent = p.categoryLabel;
+    document.getElementById('modal-material-badge').textContent = p.material;
+
+    // Specs
+    const specsContainer = document.getElementById('modal-specs-list');
+    specsContainer.innerHTML = '';
+    Object.entries(p.specs || {}).forEach(([k, v]) => {
+      const valStr = Array.isArray(v) ? v.join(', ') : v;
+      specsContainer.innerHTML += `
+        <div class="flex justify-between py-1 border-b border-slate-800/80 text-slate-300">
+          <span class="text-slate-400">${k}:</span>
+          <span class="font-semibold text-white text-right">${valStr}</span>
+        </div>
+      `;
+    });
+
+    // Colors
+    const colorsContainer = document.getElementById('modal-colors');
+    const selectedColorNameEl = document.getElementById('modal-selected-color-name');
+    colorsContainer.innerHTML = '';
+    
+    if (p.colors && p.colors.length > 0) {
+      selectedColorNameEl.textContent = `Warna Terpilih: ${p.colors[0].name}`;
+      p.colors.forEach((col, idx) => {
+        const swatch = document.createElement('button');
+        swatch.className = `w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 ${idx === 0 ? 'border-cyan-400 ring-2 ring-cyan-500/50' : 'border-slate-700'}`;
+        swatch.style.backgroundColor = col.hex;
+        swatch.title = col.name;
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('#modal-colors button').forEach(b => {
+            b.className = 'w-7 h-7 rounded-full border-2 border-slate-700 transition-transform hover:scale-110';
+          });
+          swatch.className = 'w-7 h-7 rounded-full border-2 border-cyan-400 ring-2 ring-cyan-500/50 transition-transform hover:scale-110';
+          selectedColor = col.name;
+          selectedColorNameEl.textContent = `Warna Terpilih: ${col.name}`;
+          updateModalWaLink();
+        });
+        colorsContainer.appendChild(swatch);
+      });
+    } else {
+      selectedColorNameEl.textContent = '';
+    }
+
+    // Reset inputs
+    const engraveInput = document.getElementById('modal-engrave-input');
+    if (engraveInput) engraveInput.value = '';
+    document.getElementById('modal-qty-val').textContent = '1';
+
+    updateModalTotals();
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function updateModalTotals() {
+    if (!currentProduct) return;
+    const total = currentProduct.basePrice * modalQty;
+    document.getElementById('modal-total-price').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    updateModalWaLink();
+  }
+
+  function updateModalWaLink() {
+    if (!currentProduct) return;
+    const engrave = (document.getElementById('modal-engrave-input')?.value || '').trim();
+    const total = currentProduct.basePrice * modalQty;
+
+    let msg = `Halo RevanLab, saya ingin memesan:\n`;
+    msg += `• *Produk:* ${currentProduct.name}\n`;
+    msg += `• *Material:* ${currentProduct.material}\n`;
+    msg += `• *Jumlah:* ${modalQty} pcs\n`;
+    if (selectedColor) msg += `• *Warna:* ${selectedColor}\n`;
+    if (engrave) msg += `• *Custom Grafir:* ${engrave}\n`;
+    msg += `• *Total Estimasi:* Rp ${total.toLocaleString('id-ID')}\n\n`;
+    msg += `Mohon info ketersediaan slot antrian cetak dan nomor rekening. Terima kasih!`;
+
+    const waBtn = document.getElementById('modal-wa-btn');
+    if (waBtn) {
+      waBtn.href = `https://wa.me/${siteConfig.phoneNumber}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  // Attach button triggers
+  document.querySelectorAll('.detail-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const pid = btn.getAttribute('data-product-id');
+      if (pid) openModal(pid);
+    });
+  });
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+  // Qty triggers
+  document.getElementById('modal-qty-plus')?.addEventListener('click', () => {
+    modalQty++;
+    document.getElementById('modal-qty-val').textContent = modalQty;
+    updateModalTotals();
+  });
+
+  document.getElementById('modal-qty-minus')?.addEventListener('click', () => {
+    if (modalQty > 1) {
+      modalQty--;
+      document.getElementById('modal-qty-val').textContent = modalQty;
+      updateModalTotals();
+    }
+  });
+
+  document.getElementById('modal-engrave-input')?.addEventListener('input', () => {
+    updateModalWaLink();
+  });
+</script>

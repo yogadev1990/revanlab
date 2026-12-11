@@ -1,0 +1,111 @@
+---
+import { SITE_CONFIG } from '../data/siteConfig';
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-[#070b14]/85 border-b border-slate-800/80 transition-all">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+        <i class="fa-solid fa-cube text-lg text-slate-950"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-extrabold tracking-tight text-white">Revan<span class="text-cyan-400">Lab</span></span>
+          <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold tracking-wide bg-cyan-950/80 text-cyan-400 border border-cyan-800/60 rounded-full">
+            Revanetic
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 font-mono hidden md:block">3D Printing Studio • Palembang</p>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
+      <a href="#katalog" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-shapes mr-1.5 text-xs text-cyan-500"></i> Katalog
+      </a>
+      <a href="#material-guide" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-flask-vial mr-1.5 text-xs text-indigo-400"></i> Panduan Bahan
+      </a>
+      <a href="#custom-upload" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-xs text-cyan-400"></i> Upload STL
+      </a>
+      <a href="#kalkulator" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-calculator mr-1.5 text-xs text-emerald-400"></i> Estimator Harga
+      </a>
+      <a href="#lokasi" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-location-dot mr-1.5 text-xs text-rose-400"></i> Lokasi
+      </a>
+      <a href="#faq" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">
+        <i class="fa-solid fa-circle-question mr-1.5 text-xs text-purple-400"></i> FAQ
+      </a>
+    </nav>
+
+    <!-- Header Action Button -->
+    <div class="flex items-center gap-3">
+      <a
+        href={`https://wa.me/${SITE_CONFIG.phoneNumber}?text=${encodeURIComponent('Halo RevanLab, saya ingin konsultasi order 3D Print')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+      >
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span class="hidden sm:inline">Chat WhatsApp</span>
+        <span class="sm:hidden">WA</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        id="mobile-nav-toggle"
+        class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none"
+        aria-label="Toggle navigation menu"
+      >
+        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-800/80 bg-[#090e1a]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
+    <a href="#katalog" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-shapes text-cyan-400 w-5"></i> Katalog Produk
+    </a>
+    <a href="#material-guide" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-flask-vial text-indigo-400 w-5"></i> Panduan Bahan (PETG / PLA / TPU)
+    </a>
+    <a href="#custom-upload" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-cloud-arrow-up text-cyan-400 w-5"></i> 3D STL Interactive Viewer
+    </a>
+    <a href="#kalkulator" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-calculator text-emerald-400 w-5"></i> Kalkulator Estimasi Harga
+    </a>
+    <a href="#lookbook" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-camera-retro text-amber-400 w-5"></i> Lookbook Galeri Hasil Cetak
+    </a>
+    <a href="#lokasi" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-location-dot text-rose-400 w-5"></i> Lokasi Workshop & Map Palembang
+    </a>
+    <a href="#faq" class="mobile-nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">
+      <i class="fa-solid fa-circle-question text-purple-400 w-5"></i> FAQ & Cara Order
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const menu = document.getElementById('mobile-nav-menu');
+  const links = document.querySelectorAll('.mobile-nav-link');
+
+  if (toggleBtn && menu) {
+    toggleBtn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+      });
+    });
+  }
+</script>

@@ -146,7 +146,7 @@ const PRODUCTS_DATA = [
     soldCount: 95,
     image: "assets/images/bambu-lookbook.jpg",
     shortDesc: "Model rahang studi anatomis dan cetakan lempeng gigit (baseplate) untuk latihan praktikum pre-klinik.",
-    fullDesc: "Model rahang studi gigi dengan oklusi anatomis kelas I ideal untuk pembelajaran mahasiswa preklinik, demonstrasi preparasi kavitas, atau basis pembuatan cetakan sendok cetak perorangan dan lempeng gigit prostodonsia. Dibuat dengan toleransi tinggi 0.12mm di Bambu Lab A1 Mini.",
+    fullDesc: "Model rahang studi gigi dengan oklusi anatomis kelas I ideal untuk pembelajaran mahasiswa preklinik, demonstrasi preparasi kavitas, atau basis pembuatan cetakan sendok cetak perorangan dan lempeng gigit prostodonsia. Dibuat dengan toleransi tinggi 0.12mm di Bambu Lab A1.",
     specs: {
       "Resolusi Layer": "0.12 mm Extra Fine",
       "Model": "Rahang Atas (Maxilla) / Rahang Bawah (Mandibula)",

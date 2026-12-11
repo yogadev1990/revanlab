@@ -6,7 +6,7 @@
       PETG: { ratePerGram: 450, name: "PETG (Lab Tough / Chemical Resistant)" },
       TPU: { ratePerGram: 600, name: "TPU (Flexible Rubber-like)" }
     },
-    machinePerHour: 3500, // Biaya listrik, depresiasi nozzle A1 Mini & maintenance
+    machinePerHour: 3500, // Biaya listrik, depresiasi nozzle A1 & maintenance
     baseSetupFee: 5000     // Slicing, bed prep, bed adhesive & purge
   };
 

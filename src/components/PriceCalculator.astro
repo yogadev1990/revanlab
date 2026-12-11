@@ -1,0 +1,250 @@
+---
+import { SITE_CONFIG } from '../data/siteConfig';
+---
+
+<section id="kalkulator" class="py-20 bg-slate-900/60 border-t border-slate-900 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800/60 text-xs font-semibold text-emerald-400">
+        <i class="fa-solid fa-calculator"></i> Transparansi Tarif Tanpa Biaya Tersembunyi
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Kalkulator Estimasi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Biaya Cetak 3D</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Hitung kisaran harga cetak berdasarkan berat gram filamen dan material yang kamu butuhkan. Hasil estimasi bisa langsung dikirim ke WhatsApp untuk konfirmasi antrian.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-slate-950/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl grid md:grid-cols-12 gap-8 items-center">
+      <!-- Left: Sliders & Controls -->
+      <div class="md:col-span-7 space-y-6">
+        <!-- Weight Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-semibold">
+            <label class="text-slate-200">Estimasi Berat Filamen:</label>
+            <span class="font-mono text-cyan-400 font-bold text-base"><span id="calc-weight-val">45</span> gram</span>
+          </div>
+          <input
+            type="range"
+            id="calc-weight-slider"
+            min="5"
+            max="300"
+            value="45"
+            step="1"
+            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-500">
+            <span>5 gr (Keyring)</span>
+            <span>150 gr (Baki/Tray)</span>
+            <span>300 gr (Model Besar)</span>
+          </div>
+        </div>
+
+        <!-- Material Selection -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-300">Pilihan Bahan Filamen:</label>
+          <div class="grid grid-cols-3 gap-2" id="calc-material-radios">
+            <button class="calc-mat-btn p-3 rounded-xl border border-cyan-500 bg-cyan-950/40 text-left transition-all active" data-mat="PETG" data-rate="750">
+              <span class="block text-xs font-bold text-white">PETG</span>
+              <span class="block text-[10px] text-cyan-400 font-mono">Rp 750 / gr</span>
+            </button>
+            <button class="calc-mat-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all" data-mat="PLA" data-rate="600">
+              <span class="block text-xs font-bold text-white">PLA+</span>
+              <span class="block text-[10px] text-indigo-400 font-mono">Rp 600 / gr</span>
+            </button>
+            <button class="calc-mat-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all" data-mat="TPU" data-rate="1000">
+              <span class="block text-xs font-bold text-white">TPU</span>
+              <span class="block text-[10px] text-amber-400 font-mono">Rp 1.000 / gr</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Resolution & Infill Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Resolusi Layer:</label>
+            <select id="calc-layer-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="0">0.16 mm (Optimal Standard)</option>
+              <option value="5000">0.12 mm High Detail (+Rp 5k)</option>
+              <option value="10000">0.08 mm Dental Precision (+Rp 10k)</option>
+              <option value="-2000">0.20 mm Rapid Draft (-Rp 2k)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Jumlah Cetak (Qty):</label>
+            <div class="flex items-center border border-slate-700 rounded-xl overflow-hidden bg-slate-900">
+              <button id="calc-qty-minus" class="px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">-</button>
+              <span id="calc-qty-display" class="flex-1 text-center font-mono text-xs font-bold text-white">1</span>
+              <button id="calc-qty-plus" class="px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Express Toggle -->
+        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700 transition-all">
+          <input type="checkbox" id="calc-express-chk" class="w-4 h-4 rounded text-cyan-500 focus:ring-0 bg-slate-950 border-slate-700" />
+          <div>
+            <span class="text-xs font-bold text-white block">Layanan Prioritas Kilat (Express 24 Jam)</span>
+            <span class="text-[11px] text-slate-400">Masuk antrian cetak pertama (+25% biaya)</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Right: Summary Card & Order CTA -->
+      <div class="md:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 space-y-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-slate-400 block uppercase tracking-wider mb-2">Estimasi Biaya Cetak</span>
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono text-cyan-400" id="calc-total-display">
+            Rp 43.750
+          </div>
+          <span class="text-[11px] text-slate-400 block mt-1">Belum termasuk ongkir kurir (Free COD Kampus / Ambil di Plaju Palembang)</span>
+
+          <div class="space-y-2 mt-6 pt-4 border-t border-slate-800/80 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Bahan Filamen:</span>
+              <span id="calc-summary-mat" class="font-semibold text-white">PETG (45g)</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Biaya Mesin & Setup:</span>
+              <span class="font-semibold text-white">Termasuk</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Estimasi Waktu Cetak:</span>
+              <span id="calc-summary-time" class="font-semibold text-cyan-400">± 2.5 - 3 Jam</span>
+            </div>
+          </div>
+        </div>
+
+        <a
+          id="calc-wa-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-lg shadow-emerald-500/20 text-center flex items-center justify-center gap-2 transition-all hover:scale-[1.01]"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Estimasi ke WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ siteConfig: SITE_CONFIG }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    let weight = 45;
+    let selectedMat = 'PETG';
+    let ratePerGram = 750;
+    let layerModifier = 0;
+    let qty = 1;
+    let isExpress = false;
+
+    const slider = document.getElementById('calc-weight-slider');
+    const weightVal = document.getElementById('calc-weight-val');
+    const matBtns = document.querySelectorAll('.calc-mat-btn');
+    const layerSelect = document.getElementById('calc-layer-select');
+    const expressChk = document.getElementById('calc-express-chk');
+    const qtyDisplay = document.getElementById('calc-qty-display');
+    const qtyPlus = document.getElementById('calc-qty-plus');
+    const qtyMinus = document.getElementById('calc-qty-minus');
+
+    const totalDisplay = document.getElementById('calc-total-display');
+    const summaryMat = document.getElementById('calc-summary-mat');
+    const summaryTime = document.getElementById('calc-summary-time');
+    const waBtn = document.getElementById('calc-wa-btn');
+
+    function calculate() {
+      // Base: (weight * rate) + machine base overhead (min Rp 10.000)
+      const baseMaterialCost = weight * ratePerGram;
+      const baseOverhead = 10000;
+      let singleCost = baseMaterialCost + baseOverhead + layerModifier;
+
+      if (isExpress) {
+        singleCost = singleCost * 1.25;
+      }
+
+      // Quantity discount: 5% off for 3+ items, 10% off for 10+ items
+      let discount = 1;
+      if (qty >= 10) discount = 0.90;
+      else if (qty >= 3) discount = 0.95;
+
+      const grandTotal = Math.round((singleCost * qty * discount) / 500) * 500; // Round to 500
+
+      // Update UI
+      if (totalDisplay) totalDisplay.textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+      if (summaryMat) summaryMat.textContent = `${selectedMat} (${weight}g × ${qty} pcs)`;
+
+      // Time estimate: ~30-40 mins setup + 3 mins per gram on A1 high speed
+      const totalHours = Math.max(1, Math.round(((weight * 3.5 + 20) / 60) * 10) / 10);
+      if (summaryTime) summaryTime.textContent = `± ${totalHours} Jam / unit`;
+
+      // WhatsApp link
+      let msg = `Halo RevanLab, saya cek kalkulator estimasi 3D print:\n\n`;
+      msg += `• *Bahan:* ${selectedMat}\n`;
+      msg += `• *Estimasi Berat:* ${weight} gram / pcs\n`;
+      msg += `• *Jumlah:* ${qty} unit\n`;
+      if (isExpress) msg += `• *Layanan:* Prioritas Kilat Express 24 Jam\n`;
+      msg += `• *Total Estimasi Biaya:* Rp ${grandTotal.toLocaleString('id-ID')}\n\n`;
+      msg += `Bisa tolong dicek slot antriannya? Terima kasih!`;
+
+      if (waBtn) {
+        waBtn.href = `https://wa.me/${siteConfig.phoneNumber}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        weight = parseInt(e.target.value);
+        if (weightVal) weightVal.textContent = weight;
+        calculate();
+      });
+    }
+
+    matBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        matBtns.forEach(b => {
+          b.className = 'calc-mat-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all';
+        });
+        btn.className = 'calc-mat-btn p-3 rounded-xl border border-cyan-500 bg-cyan-950/40 text-left transition-all active';
+        selectedMat = btn.getAttribute('data-mat') || 'PETG';
+        ratePerGram = parseInt(btn.getAttribute('data-rate') || '750');
+        calculate();
+      });
+    });
+
+    if (layerSelect) {
+      layerSelect.addEventListener('change', (e) => {
+        layerModifier = parseInt(e.target.value);
+        calculate();
+      });
+    }
+
+    if (expressChk) {
+      expressChk.addEventListener('change', (e) => {
+        isExpress = e.target.checked;
+        calculate();
+      });
+    }
+
+    if (qtyPlus) {
+      qtyPlus.addEventListener('click', () => {
+        qty++;
+        if (qtyDisplay) qtyDisplay.textContent = qty;
+        calculate();
+      });
+    }
+
+    if (qtyMinus) {
+      qtyMinus.addEventListener('click', () => {
+        if (qty > 1) {
+          qty--;
+          if (qtyDisplay) qtyDisplay.textContent = qty;
+          calculate();
+        }
+      });
+    }
+
+    calculate();
+  });
+</script>
